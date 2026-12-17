@@ -9,6 +9,7 @@
   "scripts": {
     "start": "expo start --dev-client",
     "ios": "expo run:ios --device",
+    "build:ios": "eas build -p ios --profile development --local",
     "android": "expo run:android --device",
     "ios:release": "expo run:ios --device --configuration Release",
     "android:release": "expo run:android --device --variant release",
@@ -21,8 +22,11 @@
   },
   "dependencies": {
     "@expo-google-fonts/bai-jamjuree": "^0.4.1",
+    "@expo/ui": "~58.1.1",
+    "@expo/vector-icons": "^15.0.2",
     "@react-native-community/netinfo": "12.0.1",
     "@react-navigation/native": "^7.0.0",
+    "@rive-app/react-native": "^0.5.20",
     "@supabase/supabase-js": "^2.119.2",
     "@tanstack/react-query": "^5.108.4",
     "expo": "~58.1.0",
@@ -38,6 +42,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
+    "react-native-nitro-modules": "^0.37.2",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
     "react-native-url-polyfill": "^4.0.0",

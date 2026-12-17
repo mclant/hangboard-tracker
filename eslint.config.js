@@ -12,7 +12,7 @@ module.exports = defineConfig([
         {
           selector:
             'Literal[value=/^(#[0-9a-fA-F]{3,8}|rgba?\\(.+\\)|hsla?\\(.+\\)|black|white|transparent)$/]',
-          message: 'Define colors in src/theme.ts and reference theme.palette.',
+          message: 'Define colors in src/theme.ts and use the appropriate palette.',
         },
       ],
     },

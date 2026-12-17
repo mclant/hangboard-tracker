@@ -3,13 +3,13 @@ import type { PropsWithChildren } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { QueryProvider } from '@/providers/query-provider';
-import { navigationTheme } from '@/theme';
+import { navigationThemes, type ThemeMode } from '@/theme';
 
-export function AppProviders({ children }: PropsWithChildren) {
+export function AppProviders({ children, mode }: PropsWithChildren<{ mode: ThemeMode }>) {
   return (
     <SafeAreaProvider>
       <QueryProvider>
-        <ThemeProvider value={navigationTheme}>{children}</ThemeProvider>
+        <ThemeProvider value={navigationThemes[mode]}>{children}</ThemeProvider>
       </QueryProvider>
     </SafeAreaProvider>
   );

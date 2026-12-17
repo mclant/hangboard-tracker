@@ -7,6 +7,9 @@
   other files. Use the themed `AppText` component and Bai Jamjuree typography.
 - Use native React Native components and account for safe area insets and font
   scaling. Keep the home screen limited to “Hangboard Tracker” until asked to add UI.
+- Use `gap` on parent containers wherever possible to space their children. Avoid
+  margins and padding for spacing between siblings. Use padding for container
+  edges, such as safe area insets and internal control spacing.
 - Use TanStack Query for database reads and mutations, with Supabase as the client.
   Do not invent database tables. Replace the database type scaffold once the schema
   is supplied. Keep the app launchable without Supabase environment variables.

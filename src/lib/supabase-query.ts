@@ -10,8 +10,7 @@ type SupabaseQuery<TData> = (
   signal: AbortSignal,
 ) => PromiseLike<{ data: TData | null; error: unknown }>;
 
-// Future feature queries supply the table/filter and pass signal to .abortSignal().
-// No tables or requests are assumed before the real database schema is supplied.
+// Queries pass the signal to .abortSignal() so TanStack Query can cancel requests.
 export function supabaseQueryOptions<TData>(queryKey: QueryKey, query: SupabaseQuery<TData>) {
   return queryOptions({
     queryKey,

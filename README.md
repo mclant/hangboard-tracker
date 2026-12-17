@@ -1,8 +1,8 @@
 # Hangboard Tracker
 
-An Expo Router + TypeScript scaffold for iOS and Android, using TanStack Query and
-Supabase. The home screen and native splash show only “Hangboard Tracker” in Bai
-Jamjuree. No database tables, authentication screens, or other pages are added.
+An Expo Router + TypeScript app for iOS and Android, using TanStack Query and
+Supabase. It uses Bai Jamjuree and protects the home screen with email and password
+authentication.
 
 ## Local setup
 
@@ -59,7 +59,7 @@ show development-client launch UI in addition to the configured splash.
 `eas.json` includes optional development, preview, and production profiles for
 later use. No EAS project or cloud build has been created.
 
-## Supabase (when ready)
+## Supabase authentication
 
 Copy `.env.example` to `.env.local` and fill in:
 
@@ -70,8 +70,14 @@ EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 
 Use the project's client-safe publishable key (a legacy `anon` key also works in
 that field). Never use a secret/service-role key in the app. Restart Metro after
-changing environment variables. The scaffold launches without any keys and makes
-no database requests.
+changing environment variables. With no keys, the app opens on the login screen
+and authentication is unavailable until the keys are configured.
+
+Enable the Email provider in your Supabase project's authentication settings.
+If Confirm email is enabled, users follow the link in their inbox and then return
+to the app to log in. Set the project Site URL to a page users can reach after
+confirming. To deliver confirmation emails to addresses outside your Supabase
+project team, configure [custom SMTP](https://supabase.com/docs/guides/auth/auth-smtp).
 
 `src/lib/supabase.ts` lazily creates the client and stores native auth sessions
 with SecureStore. `src/providers/query-provider.tsx` handles React Native network

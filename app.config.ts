@@ -17,15 +17,15 @@ const config: ExpoConfig = {
   version: '1.0.0',
   scheme: 'hangboard-tracker',
   orientation: 'portrait',
-  userInterfaceStyle: theme.palette.mode,
-  backgroundColor: theme.palette.background.default,
+  userInterfaceStyle: 'automatic',
+  backgroundColor: theme.artwork.outline,
   ios: {
     bundleIdentifier: 'com.hangboardtracker.app',
     supportsTablet: true,
   },
   android: {
     package: 'com.hangboardtracker.app',
-    adaptiveIcon: { backgroundColor: theme.palette.background.default },
+    adaptiveIcon: { backgroundColor: theme.palettes.dark.background.default },
   },
   web: { bundler: 'metro', output: 'static', name: 'Hangboard Tracker' },
   plugins: [
@@ -43,15 +43,20 @@ const config: ExpoConfig = {
         },
       },
     ],
+    // Register the storyboard modifier before Expo registers its storyboard provider.
+    './plugins/with-splash-fill.js',
     [
       'expo-splash-screen',
       {
-        backgroundColor: theme.palette.background.default,
+        backgroundColor: theme.artwork.outline,
         image: './assets/images/splash.png',
-        imageWidth: 280,
         resizeMode: 'contain',
-        // Keep the entire title inside Android's system splash icon mask.
-        android: { imageWidth: 200 },
+        ios: {
+          image: './assets/images/splash-opening.png',
+          enableFullScreenImage_legacy: true,
+        },
+        // Fit the artwork and title within Android's system splash icon mask.
+        android: { imageWidth: 176 },
       },
     ],
     ['expo-secure-store', { configureAndroidBackup: true }],

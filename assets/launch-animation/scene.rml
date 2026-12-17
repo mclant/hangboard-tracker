@@ -1,0 +1,150 @@
+<Rive version="1" kind="fragment">
+    <ImageAsset file="backdrop.png" name="Black backdrop" id="0:70"/>
+    <ImageAsset file="climber.jpg" name="Climber ink cel" id="0:71"/>
+    <ImageAsset file="flex.png" name="Forearm flex cel" id="0:72"/>
+    <ImageAsset file="left-fracture.png" name="Left fracture ink" id="0:73"/>
+    <ImageAsset file="right-fracture.png" name="Right fracture ink" id="0:74"/>
+    <ImageAsset file="splinter.png" name="Wood splinter" id="0:75"/>
+    <ImageAsset file="title.png" name="Hangboard Tracker title" id="0:76"/>
+
+    <ViewModel defaultInstanceId="0:82" name="Launch playback" id="0:80">
+        <ViewModelPropertyTrigger name="finished" id="0:81"/>
+        <ViewModelInstance exports="true" name="Default" id="0:82">
+            <ViewModelInstanceTrigger viewModelPropertyId="0:81"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <Artboard width="400" height="864" defaultStateMachineId="0:7" styleId="0:5" viewModelId="0:80" name="Hangboard Splash" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <Image assetId="0:70" originX="0" originY="0" scaleX="200" scaleY="432" opacity="0" name="Impact and exit fade" id="0:26"/>
+        <Image x="200" y="594" scaleX="0.5" scaleY="0.5" assetId="0:76" name="Opening title" id="0:27"/>
+        <Node x="200" y="252" scaleX="0.238" scaleY="0.238" name="Camera" id="0:20">
+            <Node x="-165" y="301" opacity="0" name="Left debris" id="0:24">
+                <Image x="-24" y="21" rotation="-0.7" assetId="0:75"/>
+                <Image x="17" y="65" rotation="0.6" scaleX="0.7" scaleY="0.7" assetId="0:75"/>
+                <Image x="45" y="30" rotation="1.9" scaleX="0.52" scaleY="0.52" assetId="0:75"/>
+                <Image x="63" y="86" rotation="2.4" scaleX="0.4" scaleY="0.4" assetId="0:75"/>
+                <Image x="-51" y="57" rotation="-2.7" scaleX="0.58" scaleY="0.58" assetId="0:75"/>
+            </Node>
+            <Node x="173" y="301" opacity="0" name="Right debris" id="0:25">
+                <Image x="25" y="12" rotation="1.6" assetId="0:75"/>
+                <Image x="-16" y="61" rotation="2.2" scaleX="0.67" scaleY="0.67" assetId="0:75"/>
+                <Image x="-52" y="31" rotation="-2" scaleX="0.53" scaleY="0.53" assetId="0:75"/>
+                <Image x="-65" y="89" rotation="-1.6" scaleX="0.42" scaleY="0.42" assetId="0:75"/>
+                <Image x="46" y="54" rotation="1.2" scaleX="0.61" scaleY="0.61" assetId="0:75"/>
+            </Node>
+            <Image x="63" y="193" originX="0" originY="0" assetId="0:74" opacity="0" name="Right fissure" id="0:23"/>
+            <Image x="-205" y="193" originX="0" originY="0" assetId="0:73" opacity="0" name="Left fissure" id="0:22"/>
+            <Image x="-430" y="303" originX="0" originY="0" assetId="0:72" opacity="0" name="Flexed forearms" id="0:21"/>
+            <Image x="-512" y="-225" originX="0" originY="0" assetId="0:71" name="Dead hang"/>
+        </Node>
+        <Image assetId="0:70" originX="0" originY="0" scaleX="200" scaleY="432" name="Black backdrop"/>
+
+        <StateMachine name="Launch" id="0:7">
+            <StateMachineLayer name="Launch" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="600" y="-120"/>
+                <EntryState><StateTransition stateToId="0:12"/></EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12">
+                    <StateTransition stateToId="0:13" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100">
+                        <StateMachineFireTrigger viewModelPathIds="0:80-0:81" occursValue="atStart"/>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState x="400" animationId="0:14" id="0:13"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation fps="60" duration="156" loopValue="oneShot" name="Dead hang to fracture" id="0:6">
+            <KeyedObject objectId="0:20">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble frame="0" value="0.238"/>
+                    <KeyFrameDouble frame="10" value="0.238" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.1" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="25" value="0.208" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.03" x2="0.23" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="0.384" interpolationType="linear"/>
+                    <KeyFrameDouble frame="94" value="0.389"/>
+                    <KeyFrameDouble frame="95" value="0.399" interpolationType="linear"/>
+                    <KeyFrameDouble frame="106" value="0.39" interpolationType="linear"/>
+                    <KeyFrameDouble frame="144" value="0.395"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble frame="0" value="0.238"/>
+                    <KeyFrameDouble frame="10" value="0.238" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.1" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="25" value="0.208" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.03" x2="0.23" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="0.384" interpolationType="linear"/>
+                    <KeyFrameDouble frame="94" value="0.389"/>
+                    <KeyFrameDouble frame="95" value="0.399" interpolationType="linear"/>
+                    <KeyFrameDouble frame="106" value="0.39" interpolationType="linear"/>
+                    <KeyFrameDouble frame="144" value="0.395"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble frame="0" value="252"/>
+                    <KeyFrameDouble frame="10" value="252" interpolationType="cubic"><CubicEaseInterpolator x1="0.25" y1="0.1" x2="0.3" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="25" value="270" interpolationType="cubic"><CubicEaseInterpolator x1="0.5" y1="0.03" x2="0.23" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="60" value="217" interpolationType="linear"/>
+                    <KeyFrameDouble frame="94" value="215"/>
+                    <KeyFrameDouble frame="95" value="208" interpolationType="linear"/>
+                    <KeyFrameDouble frame="98" value="220" interpolationType="linear"/>
+                    <KeyFrameDouble frame="101" value="212" interpolationType="linear"/>
+                    <KeyFrameDouble frame="108" value="215"/>
+                </KeyedProperty>
+                <KeyedProperty property="x">
+                    <KeyFrameDouble frame="0" value="200"/>
+                    <KeyFrameDouble frame="95" value="198" interpolationType="linear"/>
+                    <KeyFrameDouble frame="98" value="204" interpolationType="linear"/>
+                    <KeyFrameDouble frame="101" value="198" interpolationType="linear"/>
+                    <KeyFrameDouble frame="108" value="200"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:27">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble frame="0" value="1"/>
+                    <KeyFrameDouble frame="16" value="1" interpolationType="linear"/>
+                    <KeyFrameDouble frame="37" value="0"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:21">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble frame="0" value="0"/>
+                    <KeyFrameDouble frame="62" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.24" y1="0" x2="0.25" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="86" value="1"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:22">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="95" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="95" value="0.2" interpolationType="linear"/><KeyFrameDouble frame="101" value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:23">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="98" value="1"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="98" value="0.2" interpolationType="linear"/><KeyFrameDouble frame="104" value="1"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:24">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="95" value="1"/><KeyFrameDouble frame="112" value="1" interpolationType="linear"/><KeyFrameDouble frame="131" value="0"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble frame="95" value="301" interpolationType="linear"/><KeyFrameDouble frame="104" value="308" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="131" value="403"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="95" value="0.2" interpolationType="linear"/><KeyFrameDouble frame="131" value="2.9"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="95" value="0.2" interpolationType="linear"/><KeyFrameDouble frame="131" value="1.6"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="95" value="0" interpolationType="linear"/><KeyFrameDouble frame="131" value="-0.29"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:25">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="0"/><KeyFrameDouble frame="98" value="1"/><KeyFrameDouble frame="115" value="1" interpolationType="linear"/><KeyFrameDouble frame="134" value="0"/></KeyedProperty>
+                <KeyedProperty property="y"><KeyFrameDouble frame="98" value="301" interpolationType="linear"/><KeyFrameDouble frame="107" value="305" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="1" y2="1"/></KeyFrameDouble><KeyFrameDouble frame="134" value="409"/></KeyedProperty>
+                <KeyedProperty property="scaleX"><KeyFrameDouble frame="98" value="0.2" interpolationType="linear"/><KeyFrameDouble frame="134" value="2.7"/></KeyedProperty>
+                <KeyedProperty property="scaleY"><KeyFrameDouble frame="98" value="0.2" interpolationType="linear"/><KeyFrameDouble frame="134" value="1.7"/></KeyedProperty>
+                <KeyedProperty property="rotation"><KeyFrameDouble frame="98" value="0" interpolationType="linear"/><KeyFrameDouble frame="134" value="0.35"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:26">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble frame="0" value="0"/>
+                    <KeyFrameDouble frame="95" value="0.23" interpolationType="linear"/>
+                    <KeyFrameDouble frame="99" value="0"/>
+                    <KeyFrameDouble frame="139" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.46" y1="0" x2="0.65" y2="0.98"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="156" value="1"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation name="Black hold" duration="1" id="0:14">
+            <KeyedObject objectId="0:26">
+                <KeyedProperty property="opacity"><KeyFrameDouble frame="0" value="1"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>
